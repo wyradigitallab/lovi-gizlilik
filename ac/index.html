@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovi</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Lovi'de seni bekliyor 💜">
+<meta property="og:description" content="Dokun, Lovi'de açılsın.">
+<meta property="og:image" content="https://wyradigitallab.github.io/lovi-gizlilik/davet/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../davet/icon.png">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif; color: #26215C;
+    background: #F3F0FF; display: flex; align-items: center; justify-content: center; padding: 24px 18px; }
+  main { width: 100%; max-width: 400px; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 30px rgba(108, 75, 216, .25); }
+  h1 { font-size: 26px; line-height: 1.2; margin: 22px 0 8px; }
+  p { margin: 0 0 18px; color: #6C5FC7; line-height: 1.5; }
+  a.btn { display: block; width: 100%; border-radius: 999px; padding: 16px; margin: 0 0 10px;
+    font: 600 17px system-ui, -apple-system, sans-serif; text-decoration: none; }
+  .pri { background: #6C4BD8; color: #fff; }
+  .sec { background: #E6DCFF; color: #6C4BD8; }
+  .note { font-size: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../davet/icon.png" alt="Lovi">
+  <h1 id="title">Lovi'de seni bekliyor</h1>
+  <p id="lead">Dokun, Lovi'de açılsın.</p>
+  <a class="btn pri" id="open" href="ikimiz://">Lovi'de aç</a>
+  <a class="btn sec" id="get" href="https://apps.apple.com/app/id6849914097">Lovi'yi indir</a>
+  <p class="note" id="note">Lovi yüklü değilse önce indir, sonra bu linke tekrar dokun.</p>
+</main>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    if (!/^tr/i.test(navigator.language || '')) {
+      document.documentElement.lang = 'en';
+      $('title').textContent = 'Something is waiting for you on Lovi';
+      $('lead').textContent = 'Tap to open it in Lovi.';
+      $('open').textContent = 'Open in Lovi';
+      $('get').textContent = 'Get Lovi';
+      $('note').textContent = 'No Lovi yet? Get it first, then tap this link again.';
+    }
+    // Only plain app paths such as /cevaplar/2026-12-21; anything else opens the app's start.
+    var yol = new URLSearchParams(location.search).get('yol') || '';
+    var path = /^\/[A-Za-z0-9\-_\/.]{0,120}$/.test(yol) ? yol.slice(1) : '';
+    var play = 'https://play.google.com/store/apps/details?id=com.wyradigitallab.ikimiz';
+    if (/android/i.test(navigator.userAgent)) {
+      $('get').href = play;
+      $('open').href = 'intent://' + path + '#Intent;scheme=ikimiz;package=com.wyradigitallab.ikimiz;S.browser_fallback_url=' +
+        encodeURIComponent(play) + ';end';
+    } else {
+      $('open').href = 'ikimiz://' + path;
+    }
+  })();
+</script>
+</body>
+</html>
